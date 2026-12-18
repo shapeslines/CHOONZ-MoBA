@@ -1,6 +1,6 @@
 # Phase 5 M5.0 Slate - Map Grid and `.mapdesc` Codec (`m5-map-navigation`)
 
-**Status:** complete on the lane; PR open, owner merge gated (Actions billing lock; see `docs/ci-runner-handoff.md`)
+**Status (2026-11-16):** sim half prepared for integration; see PR #68 for current gates.
 
 **Branch:** `lane/moba-m5.0-map/20260902` (worktree `GITHUB-ROOT/_worktrees/CHOONZ-MoBA-m5.0-map`)
 
@@ -8,6 +8,10 @@
 `docs/arc-m5.0-map-navigation-manifest.json`
 
 **Base:** `main` at `4f66af17e9b8ad65c9b5238426775f656d2811fe` (M4.1 accepted)
+
+**Integration update (2026-11-16):** Decode now rejects trailing bytes before changing the grid and
+reports an earlier invalid field ahead of later truncation. The Windows and ASan results below are
+historical evidence from before this correction; the updated head needs fresh platform gates.
 
 ## Goal
 
