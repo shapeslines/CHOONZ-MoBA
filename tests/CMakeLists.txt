@@ -32,6 +32,7 @@ add_executable(engine_tests
     sim/components_tests.cpp
     sim/deferred_destroy_tests.cpp
     sim/entity_tests.cpp
+    sim/hero_combat_tests.cpp
     sim/events_tests.cpp
     sim/map_tests.cpp
     sim/sim_config_tests.cpp
@@ -116,6 +117,7 @@ add_test(NAME sim_command COMMAND engine_tests --suite sim_command)  # M5.1 comm
 add_test(NAME sim_destroy COMMAND engine_tests --suite sim_destroy)
 add_test(NAME sim_entity  COMMAND engine_tests --suite sim_entity)
 add_test(NAME sim_events  COMMAND engine_tests --suite sim_events)
+add_test(NAME sim_hero_combat COMMAND engine_tests --suite sim_hero_combat)  # M5.2 hero combat
 add_test(NAME sim_map     COMMAND engine_tests --suite sim_map)      # M5.0 map grid + .mapdesc
 add_test(NAME sim         COMMAND engine_tests --suite sim)
 add_test(NAME sim_schedule COMMAND engine_tests --suite sim_schedule)
@@ -143,7 +145,7 @@ if(MOBA_UBSAN)
         COMMAND sim_oracle_probe --sim-self-check)
     set_tests_properties(sim_ubsan_oracle PROPERTIES
         PASS_REGULAR_EXPRESSION
-            "sim_oracle ticks=10000 commands=923 final=0xff4e1ca0c779455b stream=0x218da333e6834496 logic=0xcef8548df2b2a518")
+            "sim_oracle ticks=10000 commands=923 final=0xac06a80d7f71b503 stream=0x4209159b82890bcb logic=0x46e9e287878ba88c")
     add_test(NAME sim_ubsan_tripwire
         COMMAND ${CMAKE_COMMAND}
                 -DTRIPWIRE_EXE=$<TARGET_FILE:sim_ubsan_tripwire>
@@ -153,6 +155,12 @@ endif()
 add_test(NAME sim_boundary
     COMMAND ${CMAKE_COMMAND} -DSOURCE_DIR=${CMAKE_SOURCE_DIR}
             -P "${CMAKE_CURRENT_SOURCE_DIR}/sim/check_sim_boundary.cmake")
+
+# M5.2: the unified-pipeline no-bypass scan. Absence of a second mutation path is a
+# source-level property, so it is a lint beside check_sim_boundary, not a unit test.
+add_test(NAME sim_pipeline_owner
+    COMMAND ${CMAKE_COMMAND} -DSOURCE_DIR=${CMAKE_SOURCE_DIR}
+            -P "${CMAKE_CURRENT_SOURCE_DIR}/sim/check_sim_pipeline_owner.cmake")
 
 add_test(NAME sim_compiler_policy
     COMMAND ${CMAKE_COMMAND}
@@ -211,7 +219,7 @@ add_test(NAME replay_inspect
     COMMAND $<TARGET_FILE:moba_replay> inspect "${REPLAY_FIXTURE_FILE}")
 set_tests_properties(replay_inspect PROPERTIES
     FIXTURES_REQUIRED replay_file
-    PASS_REGULAR_EXPRESSION "logic_hash=0xcef8548df2b2a518")
+    PASS_REGULAR_EXPRESSION "logic_hash=0x46e9e287878ba88c")
 
 add_test(NAME replay_verify
     COMMAND $<TARGET_FILE:moba_replay> verify "${REPLAY_FIXTURE_FILE}")
