@@ -1,0 +1,12 @@
+{
+  "schema": "grom.lint-config/v1",
+  "profiles": [
+    "standard"
+  ],
+  "fail_on": "error",
+  "ignore_paths": [
+    "build/**",
+    "out/**",
+    "assets/**/*.mapdesc"
+  ]
+}
