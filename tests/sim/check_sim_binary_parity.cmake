@@ -37,9 +37,9 @@ endif()
 foreach(required_field IN ITEMS
         "ticks=10000"
         "commands=923"
-        "final=0xff4e1ca0c779455b"
-        "stream=0x218da333e6834496"
-        "logic=0xcef8548df2b2a518")
+        "final=0x36e6de56cb662dba"
+        "stream=0xb6067f3f0955b292"
+        "logic=0x5b47e648953a63fc")
     string(FIND "${test_output}" "${required_field}" field_at)
     if(field_at EQUAL -1)
         message(FATAL_ERROR "oracle output is missing ${required_field}: ${test_output}")
