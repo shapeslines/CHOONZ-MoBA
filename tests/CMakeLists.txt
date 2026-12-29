@@ -34,6 +34,7 @@ add_executable(engine_tests
     sim/deferred_destroy_tests.cpp
     sim/entity_tests.cpp
     sim/hero_combat_tests.cpp
+    sim/lane_objectives_tests.cpp
     sim/events_tests.cpp
     sim/map_tests.cpp
     sim/sim_config_tests.cpp
@@ -120,6 +121,7 @@ add_test(NAME sim_destroy COMMAND engine_tests --suite sim_destroy)
 add_test(NAME sim_entity  COMMAND engine_tests --suite sim_entity)
 add_test(NAME sim_events  COMMAND engine_tests --suite sim_events)
 add_test(NAME sim_hero_combat COMMAND engine_tests --suite sim_hero_combat)  # M5.2 hero combat
+add_test(NAME sim_lane_objectives COMMAND engine_tests --suite sim_lane_objectives)  # M5.3 lane objectives
 add_test(NAME sim_map     COMMAND engine_tests --suite sim_map)      # M5.0 map grid + .mapdesc
 add_test(NAME sim         COMMAND engine_tests --suite sim)
 add_test(NAME sim_schedule COMMAND engine_tests --suite sim_schedule)
@@ -147,7 +149,7 @@ if(MOBA_UBSAN)
         COMMAND sim_oracle_probe --sim-self-check)
     set_tests_properties(sim_ubsan_oracle PROPERTIES
         PASS_REGULAR_EXPRESSION
-            "sim_oracle ticks=10000 commands=923 final=0xac06a80d7f71b503 stream=0x4209159b82890bcb logic=0x46e9e287878ba88c")
+            "sim_oracle ticks=10000 commands=923 final=0x36e6de56cb662dba stream=0xb6067f3f0955b292 logic=0x5b47e648953a63fc")
     add_test(NAME sim_ubsan_tripwire
         COMMAND ${CMAKE_COMMAND}
                 -DTRIPWIRE_EXE=$<TARGET_FILE:sim_ubsan_tripwire>
@@ -221,7 +223,7 @@ add_test(NAME replay_inspect
     COMMAND $<TARGET_FILE:moba_replay> inspect "${REPLAY_FIXTURE_FILE}")
 set_tests_properties(replay_inspect PROPERTIES
     FIXTURES_REQUIRED replay_file
-    PASS_REGULAR_EXPRESSION "logic_hash=0x46e9e287878ba88c")
+    PASS_REGULAR_EXPRESSION "logic_hash=0x5b47e648953a63fc")
 
 add_test(NAME replay_verify
     COMMAND $<TARGET_FILE:moba_replay> verify "${REPLAY_FIXTURE_FILE}")
